@@ -84,7 +84,8 @@ empacotar movizap_ligacoes
 # Ainda NAO tem repositorio git -- depende de o usuario criar o remoto na
 # ISOMOVI, como fez com os outros seis. Ate la, este backup e a UNICA copia:
 # app.py, .env e o sqlite com os payloads crus.
-empacotar prospeccao
+# 09/12/2026: `prospeccao` APAGADO por decisão dele ("pode apagar, é lixo");
+# arquivo em ~/backups/prospeccao_2026-12-09.tar.gz (sem .env nem venv).
 
 # 🚨 NOVO EM 07/08: Evolution dedicada a prospecao. O .env dela guarda a chave
 # global QUE FOI ENTREGUE ao servico externo e a senha do banco -- perder isso
