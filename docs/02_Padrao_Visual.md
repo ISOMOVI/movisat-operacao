@@ -142,3 +142,11 @@ Por quê:      trocar 10 telas de produção de uma vez é como se quebra painel
 Reavaliar se: cai quando cada tela tiver o inline removido e testado. Até lá,
               é contorno declarado, não desenho
 ```
+
+### Painel de colunas: coluna sem card é faixa estreita (16/12/2026)
+
+🔵 Dele, 16/12: *"A melhoria de deixar as colunas 'fechadas' em caso de card zerado, ficou boa, aplique em todas e incorpore no padrão das abas, caso tenhamos novas etapas."*
+
+**Regra (MoviZap, toda tela com quadro de colunas):** coluna com zero card é uma faixa de 52 px, com o nome na vertical e o zero; o clique no título alarga e estreita; a PRIMEIRA coluna (a fila de trabalho) nunca vira faixa; coluna com card nunca vira faixa. Onde há arrastar, a faixa continua sendo alvo de soltar e alarga quando um card passa por cima.
+**Onde está:** `PainelOperacao.vue` e `PainelAba.vue` (Financeiro, Contratual, Compras) desde 15/12; `PainelServicoDosTecnicos.vue` desde 16/12. O CSS é da própria tela (scoped): copiar a classe sem o estilo dá marcação sem efeito.
+**Trava:** `movizap_painel/frontend/src/colunas_estreitas_1612.teste.js` varre `telas/` atrás de `v-for="(coluna, indice) in` e exige a regra, a classe e o estilo — tela nova de painel que nascer sem a faixa reprova.
