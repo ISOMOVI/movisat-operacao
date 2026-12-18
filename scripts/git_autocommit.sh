@@ -17,6 +17,7 @@
 # dizia "sem mudancas" todo dia -- parecia estar tudo em ordem. Agora, arvore
 # limpa com commit local adiantado ainda faz push.
 
+# 17/12/2026: entrou /home/claude/fpsl_interno (ramo `fpsl-interno` em ISOMOVI/movisat-fpsl).
 # movisat-operacao entrou em 06/08: e o 6o repositorio, e guarda ESTE script.
 #
 # 🚨 3 NOVOS EM 31/08: lead-king, diagnostico-vibe, concorrentes -- projetos
@@ -40,7 +41,7 @@
 # dias ate alguem decidir: ignorar esse .env especifico, ou mover a chave
 # pra fora dele. Ate la, "BLOQUEADO" no log destes tres e o esperado -- nao
 # e falha do gate, e falha fechado funcionando.
-REPOS="/home/claude/moviserver /home/claude/IA_agente_Movichat /home/claude/fpsl_weso /home/claude/movizap_painel /home/claude/movisat-operacao /home/claude/imagohub/lead-king /home/claude/imagohub/diagnostico-vibe /home/claude/imagohub/concorrentes /home/claude/imagohub/jurisprudencia /home/claude/hub-fotos"
+REPOS="/home/claude/moviserver /home/claude/IA_agente_Movichat /home/claude/fpsl_weso /home/claude/fpsl_interno /home/claude/movizap_painel /home/claude/movisat-operacao /home/claude/imagohub/lead-king /home/claude/imagohub/diagnostico-vibe /home/claude/imagohub/concorrentes /home/claude/imagohub/jurisprudencia /home/claude/hub-fotos"
 GATE="/home/claude/scripts/gate_segredos.py"
 HOJE=$(date +%Y-%m-%d)
 TS=$(date +'%Y-%m-%d %H:%M:%S')
@@ -55,12 +56,16 @@ for REPO in $REPOS; do
         continue
     fi
 
+    # 17/12/2026: o push vai para o ramo em que o repositorio esta. O fpsl_interno vive no ramo
+    # `fpsl-interno` do repositorio do FPSL (ordem dele); os demais estao em main.
+    RAMO=$(git symbolic-ref --short HEAD 2>/dev/null || echo main)
+
     # Commits que existem aqui e nao no remoto. Sem upstream, conta 0.
     ADIANTADO=$(git rev-list --count @{u}..HEAD 2>/dev/null || echo 0)
 
     if [ -z "$(git status --porcelain)" ]; then
         if [ "$ADIANTADO" -gt 0 ]; then
-            if git push -q origin main 2>/dev/null; then
+            if git push -q origin "$RAMO" 2>/dev/null; then
                 echo "$TS  $NOME: sem mudancas, $ADIANTADO commit(s) local(is) -- push OK"
             else
                 echo "$TS  $NOME: sem mudancas, $ADIANTADO commit(s) local(is) -- push FALHOU"
@@ -81,7 +86,7 @@ for REPO in $REPOS; do
 
     git add -A
     if git commit -q -m "auto: $HOJE"; then
-        if git push -q origin main 2>/dev/null; then
+        if git push -q origin "$RAMO" 2>/dev/null; then
             echo "$TS  $NOME: commit + push OK"
         else
             echo "$TS  $NOME: commit OK, push FALHOU (rede? credencial?)"
